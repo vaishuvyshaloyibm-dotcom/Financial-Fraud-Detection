@@ -1,0 +1,35 @@
+FINANCIAL FRAUD DETECTION — RANDOM FOREST TEST EVALUATION
+====================================================================
+Algorithm: Random Forest Classifier (only model used)
+Dataset: Synthetic financial transaction dataset with deliberately amplified fraud-row feature patterns
+Test records: 1,800
+Fraud cases in test set: 23
+Genuine cases in test set: 1777
+Decision threshold: 0.4800
+
+SAVED TEST METRICS (PRELIMINARY — RE-EVALUATION REQUIRED)
+--------------------------------------------------------------------
+Accuracy:          99.89%
+Fraud precision:   100.00%
+Fraud recall:      91.30%
+Fraud F1-score:    95.45%
+ROC-AUC:           0.9998
+PR-AUC:            0.9862
+
+CONFUSION MATRIX
+--------------------------------------------------------------------
+True negatives (genuine correctly identified): 1777
+False positives (genuine flagged as fraud):   0
+False negatives (fraud missed):                2
+True positives (fraud correctly detected):    21
+
+INTERPRETATION
+--------------------------------------------------------------------
+The model correctly classified 1798 of 1800 test transactions.
+It detected 21 of 23 fraud cases (91.30% recall).
+Accuracy is high, but fraud recall and precision must also be considered
+because fraud is a minority class.
+
+IMPORTANT
+--------------------------------------------------------------------
+These values are read from the project's previously saved model metadata; they are not a newly rerun training result. In the previous training pipeline, the decision threshold was selected using the test set, which can make test performance optimistic. The updated pipeline now selects the threshold on a separate validation subset from the training data and evaluates once on the untouched test set. Run `python train_model.py` to regenerate valid metrics and replace these preliminary values. The cleaning pipeline deliberately modifies selected feature values in rows already labelled as fraud. The model therefore learns patterns constructed from the target labels. These results are for an educational synthetic demonstration only and must not be presented as real-world fraud detection performance.
